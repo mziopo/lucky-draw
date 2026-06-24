@@ -1,33 +1,106 @@
 <!doctype html>
-<html class="no-js" lang="">
+<html class="no-js" lang="zh-CN">
 
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title></title>
-  <link rel="stylesheet" href="css/style.css">
-  <meta name="description" content="">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>幸运大转盘 · Lucky Draw</title>
+    <link rel="stylesheet" href="css/style.css">
+    <meta name="description" content="幸运大转盘抽奖">
 
-  <meta property="og:title" content="">
-  <meta property="og:type" content="">
-  <meta property="og:url" content="">
-  <meta property="og:image" content="">
-  <meta property="og:image:alt" content="">
+    <meta property="og:title" content="幸运大转盘 · Lucky Draw">
+    <meta property="og:type" content="website">
 
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" href="/icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icon.png">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="icon.png">
 
-  <link rel="manifest" href="site.webmanifest">
-  <meta name="theme-color" content="#fafafa">
+    <link rel="manifest" href="site.webmanifest">
+    <meta name="theme-color" content="#1a1a2e">
 </head>
 
-<body>
+<body class="page-lucky">
 
-  <!-- Add your site or application content here -->
-  <p>Hello world! This is HTML5 Boilerplate.</p>
-  <script src="js/app.js"></script>
+<main class="stage">
+    <header class="page-header">
+        <h1 class="page-title">幸运大转盘</h1>
+        <p class="page-subtitle">转动一下，看看今天的运气 ✨</p>
+    </header>
 
+    <section class="wheel-area" aria-label="抽奖转盘">
+        <!-- 指针 -->
+        <div class="pointer" aria-hidden="true">
+            <svg viewBox="0 0 60 80" width="60" height="80">
+                <defs>
+                    <linearGradient id="pointerGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#ffe066"/>
+                        <stop offset="100%" stop-color="#ff8800"/>
+                    </linearGradient>
+                </defs>
+                <path d="M30 78 L8 30 Q8 8 30 8 Q52 8 52 30 Z" fill="url(#pointerGrad)"
+                      stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+                <circle cx="30" cy="28" r="4" fill="#fff" opacity="0.9"/>
+            </svg>
+        </div>
+
+        <!-- 转盘（SVG） -->
+        <div class="wheel" id="wheel" role="img" aria-label="幸运转盘">
+            <svg viewBox="0 0 400 400" width="100%" height="100%">
+                <defs>
+                    <radialGradient id="wheelBg" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#fff8e1"/>
+                        <stop offset="100%" stop-color="#ffd54f"/>
+                    </radialGradient>
+                    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+                        <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000" flood-opacity="0.35"/>
+                    </filter>
+                </defs>
+
+                <!-- 外圈装饰 -->
+                <circle cx="200" cy="200" r="195" fill="url(#wheelBg)" stroke="#fff" stroke-width="4"
+                        filter="url(#shadow)"/>
+
+                <!-- 扇形由 JS 动态生成 -->
+                <g id="wheelSegments"></g>
+
+                <!-- 内圈 -->
+                <circle cx="200" cy="200" r="44" fill="#1a1a2e" stroke="#fff" stroke-width="4"/>
+                <text x="200" y="206" text-anchor="middle" fill="#ffd54f"
+                      font-size="20" font-weight="700" font-family="system-ui, sans-serif">GO
+                </text>
+
+                <!-- 灯泡装饰圆点（外圈一周） -->
+                <g id="wheelLights"></g>
+            </svg>
+        </div>
+
+        <!-- 操作区 -->
+        <div class="actions">
+            <button id="drawBtn" class="draw-btn" type="button">
+                <span class="draw-btn__label" id="drawBtnLabel">开始抽奖</span>
+            </button>
+            <p class="hint" id="statusHint">点击按钮，转动转盘</p>
+        </div>
+    </section>
+
+    <section class="prizes" aria-label="奖品列表">
+        <h2 class="prizes__title">本期奖品</h2>
+        <ul class="prizes__list" id="prizeList"></ul>
+    </section>
+</main>
+
+<!-- 结果弹窗 -->
+<div class="modal" id="modal" hidden>
+    <div class="modal__mask" data-close></div>
+    <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal__icon" id="modalIcon">🎉</div>
+        <h3 class="modal__title" id="modalTitle">恭喜中奖</h3>
+        <p class="modal__desc" id="modalDesc"></p>
+        <button class="modal__btn" type="button" data-close>收下礼物</button>
+    </div>
+</div>
+
+<script src="js/app.js"></script>
 </body>
 
 </html>
